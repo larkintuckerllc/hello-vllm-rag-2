@@ -2,11 +2,15 @@ from langchain.agents.middleware import dynamic_prompt
 from langchain_anthropic import ChatAnthropic
 from langchain.agents import create_agent
 from langchain_chroma import Chroma
-from langchain_ollama import OllamaEmbeddings
+from langchain_openai import OpenAIEmbeddings
 
 
 def main():
-    embeddings = OllamaEmbeddings(model="qwen3-embedding:0.6b")
+    embeddings = OpenAIEmbeddings(
+        model="Qwen/Qwen3-Embedding-0.6B",
+        openai_api_base="http://localhost:8000/v1",
+        openai_api_key=""
+    )
     vector_store = Chroma(
         collection_name="example_collection",
         embedding_function=embeddings,
